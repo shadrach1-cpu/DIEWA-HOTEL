@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Diewa Hotel — Aku, Enugu State</title>
+<meta name="description" content="Diewa Hotel in Aku, Igbo-Etiti LGA, Enugu State — rooms, live chickens, local delicacies, outdoor catering, event hall, and chilled refreshments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6EBD6;
+    --cream-light:#FFFBF2;
+    --charcoal:#221E1B;
+    --charcoal-soft:#3A322B;
+    --terracotta:#BB5233;
+    --terracotta-deep:#8F3D25;
+    --gold:#E7A73B;
+    --green:#3C5F42;
+    --green-deep:#2A4531;
+    --line: rgba(34,30,27,0.12);
+    --shadow: 0 12px 30px rgba(34,30,27,0.16);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--charcoal);
+    font-family:'DM Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:800;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  .mono{ font-family:'Space Mono', monospace; }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 24px; }
+  ::selection{ background:var(--gold); color:var(--charcoal); }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+    outline:3px solid var(--gold); outline-offset:3px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:200;
+    background:rgba(246,235,214,0.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px; max-width:1180px; margin:0 auto; gap:20px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:800; font-size:1.3rem; color:var(--charcoal); letter-spacing:-0.02em;
+    flex-shrink:0;
+  }
+  .logo .mark{
+    width:38px; height:38px; border-radius:50%; background:var(--terracotta);
+    display:flex; align-items:center; justify-content:center; color:var(--cream-light);
+    font-size:1.05rem; font-weight:800; flex-shrink:0;
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,0.15);
+  }
+  nav.main-nav{ overflow:hidden; }
+  nav.main-nav ul{ list-style:none; display:flex; gap:22px; align-items:center; flex-wrap:nowrap; }
+  nav a.navlink{
+    font-size:0.9rem; font-weight:500; color:var(--charcoal-soft); position:relative; padding:4px 2px; white-space:nowrap;
+  }
+  nav a.navlink::after{
+    content:""; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--terracotta); transition:width .25s ease;
+  }
+  nav a.navlink:hover::after{ width:100%; }
+  .nav-cta{ display:flex; align-items:center; gap:12px; flex-shrink:0; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:100px;
+    font-weight:700; font-size:0.88rem; border:2px solid transparent; cursor:pointer;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease; white-space:nowrap;
+  }
+  .btn-sm{ padding:9px 16px; font-size:0.82rem; }
+  .btn-primary{ background:var(--green); color:var(--cream-light); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:var(--shadow); background:var(--green-deep); }
+  .btn-outline{ border-color:var(--charcoal); color:var(--charcoal); }
+  .btn-outline:hover{ background:var(--charcoal); color:var(--cream-light); }
+  .btn-gold{ background:var(--gold); color:var(--charcoal); }
+  .btn-gold:hover{ transform:translateY(-2px); box-shadow:var(--shadow); }
+  .btn-block{ width:100%; justify-content:center; }
+
+  .burger{
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:44px; height:44px; border:1px solid var(--line); border-radius:10px; background:var(--cream-light); flex-shrink:0;
+  }
+  .burger span{ display:block; height:2px; width:20px; margin:0 auto; background:var(--charcoal); transition: transform .25s ease, opacity .25s ease; }
+  .burger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .burger.open span:nth-child(2){ opacity:0; }
+  .burger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu{ display:none; flex-direction:column; background:var(--cream-light); border-bottom:1px solid var(--line); max-height:70vh; overflow-y:auto; }
+  .mobile-menu.open{ display:flex; }
+  .mobile-menu a{ padding:15px 24px; border-bottom:1px solid var(--line); font-weight:600; min-height:44px; display:flex; align-items:center; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; padding:80px 0 100px;
+    background:
+      radial-gradient(circle at 85% 8%, rgba(231,167,59,0.28), transparent 45%),
+      radial-gradient(circle at 6% 90%, rgba(60,95,66,0.18), transparent 40%),
+      var(--cream);
+    overflow:hidden;
+  }
+  .hero-grain{
+    position:absolute; inset:0;
+    background-image: radial-gradient(rgba(34,30,27,0.05) 1px, transparent 1px);
+    background-size: 14px 14px; opacity:0.5; pointer-events:none;
+  }
+  .hero-inner{ position:relative; z-index:2; display:grid; grid-template-columns: 1.1fr 0.9fr; gap:56px; align-items:center; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-family:'Space Mono', monospace;
+    font-size:0.76rem; letter-spacing:0.08em; text-transform:uppercase; background:var(--cream-light);
+    border:1px solid var(--line); padding:7px 14px; border-radius:100px; color:var(--terracotta-deep); margin-bottom:22px;
+  }
+  .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--green); animation:pulse 2s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+  .hero h1{ font-size:clamp(2.4rem, 5.2vw, 4.1rem); color:var(--charcoal); margin-bottom:20px; }
+  .hero h1 em{ font-style:normal; color:var(--terracotta); position:relative; display:inline-block; }
+  .hero h1 em::after{
+    content:""; position:absolute; left:-2%; right:-2%; bottom:6%; height:0.32em; background:var(--gold);
+    z-index:-1; opacity:0.55; transform:skewX(-6deg);
+  }
+  .hero p.lead{ font-size:1.12rem; line-height:1.65; color:var(--charcoal-soft); max-width:52ch; margin-bottom:30px; }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .hero-address{
+    margin-top:30px; display:flex; align-items:flex-start; gap:10px; font-family:'Space Mono', monospace;
+    font-size:0.83rem; color:var(--charcoal-soft); max-width:44ch;
+  }
+  .trust-row{ display:flex; gap:24px; flex-wrap:wrap; margin-top:30px; }
+  .trust-item{ display:flex; align-items:center; gap:8px; font-size:0.85rem; color:var(--charcoal-soft); font-weight:600; }
+  .trust-item .ico{ font-size:1.1rem; }
+
+  /* Signboard signature element */
+  .signboard{
+    position:relative; background: var(--charcoal); border-radius:18px; padding:34px 30px; color:var(--cream-light);
+    transform:rotate(2.2deg); box-shadow: 0 22px 45px rgba(34,30,27,0.35); border:6px solid var(--gold);
+  }
+  .signboard::before{
+    content:""; position:absolute; top:-14px; left:36px; width:26px; height:26px; background:var(--terracotta);
+    border-radius:50%; box-shadow: 8px 2px 0 var(--terracotta), -8px 2px 0 var(--terracotta); opacity:0.9;
+  }
+  .signboard-tag{ font-family:'Space Mono', monospace; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+  .signboard h3{ font-size:1.4rem; margin-bottom:18px; color:var(--cream-light); }
+  .signboard-list{ list-style:none; }
+  .signboard-list li{ display:flex; justify-content:space-between; align-items:baseline; padding:11px 0; border-bottom:1px dashed rgba(246,235,214,0.25); font-size:0.96rem; }
+  .signboard-list li:last-child{ border-bottom:none; }
+  .signboard-list .item-name{ font-weight:600; }
+  .signboard-list .item-tag{ font-family:'Space Mono', monospace; font-size:0.72rem; color:var(--gold); text-transform:uppercase; letter-spacing:0.04em; }
+  .steam{ position:absolute; top:-30px; right:38px; width:40px; height:60px; opacity:0.5; pointer-events:none; }
+  .steam span{ position:absolute; bottom:0; width:6px; height:6px; border-radius:50%; background:var(--cream-light); animation: rise 3.2s infinite ease-in; }
+  .steam span:nth-child(2){ left:14px; animation-delay:1s; }
+  .steam span:nth-child(3){ left:26px; animation-delay:2s; }
+  @keyframes rise{ 0%{ transform:translateY(0) scale(1); opacity:0.6; } 100%{ transform:translateY(-55px) scale(2.4); opacity:0; } }
+
+  .zigzag{
+    height:26px; width:100%; background: var(--charcoal);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26' viewBox='0 0 40 26'%3E%3Cpath d='M0 0 L20 26 L40 0 Z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26' viewBox='0 0 40 26'%3E%3Cpath d='M0 0 L20 26 L40 0 Z'/%3E%3C/svg%3E");
+    -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x; -webkit-mask-size: 40px 26px; mask-size:40px 26px;
+  }
+  .zigzag.terracotta{ background:var(--terracotta); }
+  .zigzag.cream{ background:var(--cream-light); }
+  .zigzag.flip{ transform:rotate(180deg); }
+
+  /* ---------- ABOUT STRIP ---------- */
+  .about-strip{ background:var(--charcoal); color:var(--cream-light); padding:64px 0 76px; }
+  .about-grid{ display:grid; grid-template-columns: 0.9fr 1.1fr; gap:56px; align-items:start; }
+  .label{ font-family:'Space Mono', monospace; font-size:0.76rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; display:block; }
+  .about-strip h2{ font-size:clamp(1.8rem, 3.4vw, 2.6rem); margin-bottom:18px; }
+  .about-strip p{ color:rgba(246,235,214,0.78); line-height:1.7; font-size:1.02rem; margin-bottom:16px; }
+  .stat-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:8px; }
+  .stat-card{ background:rgba(246,235,214,0.06); border:1px solid rgba(246,235,214,0.14); border-radius:14px; padding:20px 18px; }
+  .stat-card .num{ font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:1.8rem; color:var(--gold); display:block; margin-bottom:4px; }
+  .stat-card .cap{ font-size:0.83rem; color:rgba(246,235,214,0.7); }
+
+  /* ---------- GENERIC SECTION HEAD ---------- */
+  .section{ padding:96px 0; }
+  .section-head{ text-align:center; max-width:640px; margin:0 auto 52px; }
+  .section-head .label{ color:var(--terracotta-deep); text-align:center; }
+  .section-head h2{ font-size:clamp(2rem, 4vw, 2.8rem); color:var(--charcoal); margin-bottom:14px; }
+  .section-head p{ color:var(--charcoal-soft); font-size:1.03rem; line-height:1.6; }
+  .section-on-dark .section-head .label{ color:var(--gold); }
+  .section-on-dark .section-head h2{ color:var(--cream-light); }
+  .section-on-dark .section-head p{ color:rgba(246,235,214,0.75); }
+
+  /* ---------- ROOMS ---------- */
+  .rooms-section{ background:var(--cream-light); }
+  .room-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:26px; }
+  .room-card{
+    background:var(--cream); border:1px solid var(--line); border-radius:20px; overflow:hidden;
+    display:flex; flex-direction:column; transition: transform .22s ease, box-shadow .22s ease;
+  }
+  .room-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow); }
+  .room-photo{
+    height:180px; position:relative; display:flex; align-items:center; justify-content:center;
+    font-size:2.4rem; color:var(--cream-light); overflow:hidden;
+  }
+  .room-photo .ph-tag{
+    position:absolute; bottom:10px; right:12px; font-family:'Space Mono', monospace; font-size:0.62rem;
+    background:rgba(34,30,27,0.55); color:var(--cream-light); padding:4px 9px; border-radius:100px; letter-spacing:0.04em;
+  }
+  .room-photo.p1{ background:linear-gradient(135deg, var(--terracotta), var(--terracotta-deep)); }
+  .room-photo.p2{ background:linear-gradient(135deg, var(--gold), #c9852b); }
+  .room-photo.p3{ background:linear-gradient(135deg, var(--green), var(--green-deep)); }
+  .room-body{ padding:26px; display:flex; flex-direction:column; gap:14px; flex:1; }
+  .room-body h3{ font-size:1.2rem; color:var(--charcoal); }
+  .room-price{ font-family:'Space Mono', monospace; font-weight:700; color:var(--terracotta-deep); font-size:0.95rem; }
+  .room-price span{ font-weight:400; color:var(--charcoal-soft); font-size:0.78rem; }
+  .room-feats{ list-style:none; display:flex; flex-direction:column; gap:8px; font-size:0.88rem; color:var(--charcoal-soft); }
+  .room-feats li::before{ content:"✓ "; color:var(--green); font-weight:700; }
+  .room-body .btn{ margin-top:auto; }
+  .room-note{ text-align:center; margin-top:30px; font-family:'Space Mono', monospace; font-size:0.85rem; color:var(--charcoal-soft); }
+
+  /* ---------- AMENITIES ---------- */
+  .amenities-section{ background:var(--charcoal); color:var(--cream-light); }
+  .amenity-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
+  .amenity-card{
+    background:rgba(246,235,214,0.06); border:1px solid rgba(246,235,214,0.14); border-radius:16px;
+    padding:24px 18px; text-align:center; transition: transform .2s ease, background .2s ease;
+  }
+  .amenity-card:hover{ transform:translateY(-4px); background:rgba(246,235,214,0.1); }
+  .amenity-card .aico{ font-size:1.7rem; margin-bottom:12px; }
+  .amenity-card .atitle{ font-weight:700; font-size:0.92rem; }
+
+  /* ---------- OFFER / MENU GRID (existing) ---------- */
+  .offer-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:26px; }
+  .offer-card{ background:var(--cream-light); border:1px solid var(--line); border-radius:18px; padding:32px 30px; position:relative; transition: transform .22s ease, box-shadow .22s ease; }
+  .offer-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow); }
+  .offer-icon{ width:54px; height:54px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin-bottom:20px; font-size:1.5rem; }
+  .offer-card:nth-child(1) .offer-icon{ background:rgba(231,167,59,0.22); }
+  .offer-card:nth-child(2) .offer-icon{ background:rgba(187,82,51,0.16); }
+  .offer-card:nth-child(3) .offer-icon{ background:rgba(60,95,66,0.16); }
+  .offer-card:nth-child(4) .offer-icon{ background:rgba(34,30,27,0.08); }
+  .offer-card h3{ font-size:1.26rem; margin-bottom:10px; color:var(--charcoal); }
+  .offer-card p{ color:var(--charcoal-soft); line-height:1.65; font-size:0.97rem; margin-bottom:16px; }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{ font-family:'Space Mono', monospace; font-size:0.73rem; padding:6px 12px; border-radius:100px; border:1px solid var(--line); color:var(--charcoal-soft); }
+  .more-note{ text-align:center; margin-top:34px; font-family:'Space Mono', monospace; font-size:0.88rem; color:var(--charcoal-soft); }
+
+  /* ---------- CATERING BANNER ---------- */
+  .catering-banner{
+    background: var(--terracotta); background-image: radial-gradient(circle at 90% 20%, rgba(231,167,59,0.35), transparent 55%);
+    color:var(--cream-light); padding:70px 0; position:relative; overflow:hidden;
+  }
+  .catering-inner{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:44px; align-items:center; }
+  .catering-banner h2{ font-size:clamp(1.9rem, 3.6vw, 2.5rem); margin-bottom:16px; }
+  .catering-banner p{ color:rgba(255,251,242,0.92); line-height:1.7; font-size:1.02rem; max-width:52ch; margin-bottom:26px; }
+  .menu-pill-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .menu-pill{ background:rgba(255,251,242,0.12); border:1px solid rgba(255,251,242,0.3); border-radius:12px; padding:16px; font-weight:600; font-size:0.94rem; }
+  .menu-pill small{ display:block; font-family:'Space Mono', monospace; font-weight:400; font-size:0.71rem; text-transform:uppercase; letter-spacing:0.06em; color:rgba(255,251,242,0.7); margin-bottom:5px; }
+
+  /* ---------- EVENTS ---------- */
+  .events-section{ background:var(--cream-light); }
+  .events-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:center; }
+  .events-copy p{ color:var(--charcoal-soft); line-height:1.7; font-size:1.02rem; margin-bottom:18px; }
+  .events-list{ list-style:none; display:flex; flex-direction:column; gap:12px; margin-bottom:26px; }
+  .events-list li{ display:flex; align-items:center; gap:10px; font-size:0.95rem; color:var(--charcoal-soft); }
+  .events-list li::before{ content:"◆"; color:var(--terracotta); font-size:0.7rem; }
+  .events-card{
+    background:var(--charcoal); border-radius:20px; padding:36px; color:var(--cream-light);
+    border:6px solid var(--terracotta); position:relative;
+  }
+  .events-card .num{ font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:2.6rem; color:var(--gold); }
+  .events-card .cap{ font-family:'Space Mono', monospace; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:rgba(246,235,214,0.7); margin-bottom:22px; }
+  .events-mini-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:22px; }
+  .events-mini{ background:rgba(246,235,214,0.06); border:1px solid rgba(246,235,214,0.14); border-radius:12px; padding:14px; }
+  .events-mini .mnum{ font-weight:800; font-size:1.3rem; color:var(--gold); display:block; }
+  .events-mini .mcap{ font-size:0.78rem; color:rgba(246,235,214,0.7); }
+
+  /* ---------- GALLERY ---------- */
+  .gallery-section{ background:var(--cream); }
+  .gallery-grid{ display:grid; grid-template-columns:repeat(4, 1fr); grid-auto-rows:150px; gap:14px; }
+  .gallery-item{
+    border-radius:16px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center;
+    color:var(--cream-light); font-size:1.8rem;
+  }
+  .gallery-item span.gcap{
+    position:absolute; bottom:10px; left:12px; font-family:'Space Mono', monospace; font-size:0.68rem;
+    background:rgba(34,30,27,0.5); padding:4px 10px; border-radius:100px;
+  }
+  .gallery-item.g1{ grid-column:span 2; grid-row:span 2; background:linear-gradient(135deg, var(--terracotta), var(--terracotta-deep)); }
+  .gallery-item.g2{ background:linear-gradient(135deg, var(--gold), #c9852b); }
+  .gallery-item.g3{ background:linear-gradient(135deg, var(--green), var(--green-deep)); }
+  .gallery-item.g4{ background:linear-gradient(135deg, var(--charcoal-soft), var(--charcoal)); grid-row:span 2; }
+  .gallery-item.g5{ background:linear-gradient(135deg, var(--terracotta-deep), var(--charcoal)); }
+  .gallery-item.g6{ background:linear-gradient(135deg, #c9852b, var(--terracotta)); }
+  .gallery-note{ text-align:center; margin-top:26px; font-family:'Space Mono', monospace; font-size:0.85rem; color:var(--charcoal-soft); }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials-section{ background:var(--charcoal); color:var(--cream-light); }
+  .review-empty{
+    max-width:480px; margin:0 auto; text-align:center;
+    background:rgba(246,235,214,0.06); border:1px dashed rgba(246,235,214,0.3); border-radius:20px;
+    padding:48px 32px;
+  }
+  .review-empty-icon{ font-size:2.4rem; margin-bottom:16px; opacity:0.8; }
+  .review-empty h3{ font-size:1.2rem; color:var(--cream-light); margin-bottom:10px; }
+  .review-empty p{ color:rgba(246,235,214,0.7); font-size:0.95rem; line-height:1.6; margin-bottom:22px; }
+
+  /* ---------- LOCATION ---------- */
+  .location-section{ padding:96px 0; background:var(--cream-light); }
+  .location-grid{ display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+  .map-card{
+    background:var(--charcoal); border-radius:20px; padding:40px; color:var(--cream-light); position:relative;
+    min-height:320px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden;
+  }
+  .map-card .grid-lines{
+    position:absolute; inset:0;
+    background-image: linear-gradient(rgba(246,235,214,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(246,235,214,0.06) 1px, transparent 1px);
+    background-size:32px 32px;
+  }
+  .pin{
+    position:relative; z-index:2; width:56px; height:56px; border-radius:50% 50% 50% 0; background:var(--terracotta);
+    transform:rotate(-45deg); display:flex; align-items:center; justify-content:center; margin-bottom:24px; box-shadow:0 10px 25px rgba(0,0,0,0.35);
+  }
+  .pin::after{ content:""; width:18px; height:18px; background:var(--cream-light); border-radius:50%; transform:rotate(45deg); }
+  .map-card .addr-title{ position:relative; z-index:2; font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:1.35rem; margin-bottom:10px; }
+  .map-card .addr-text{ position:relative; z-index:2; font-family:'Space Mono', monospace; font-size:0.9rem; line-height:1.7; color:rgba(246,235,214,0.82); margin-bottom:22px; }
+  .location-copy h2{ font-size:clamp(1.9rem, 3.4vw, 2.4rem); margin-bottom:18px; color:var(--charcoal); }
+  .location-copy p{ color:var(--charcoal-soft); line-height:1.7; font-size:1rem; margin-bottom:24px; }
+  .contact-list{ display:flex; flex-direction:column; gap:16px; margin-bottom:26px; }
+  .contact-row{ display:flex; align-items:center; gap:14px; }
+  .contact-icon{ width:44px; height:44px; border-radius:12px; background:var(--cream); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1.05rem; }
+  .contact-row .clabel{ font-family:'Space Mono', monospace; font-size:0.71rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--charcoal-soft); display:block; }
+  .contact-row .cval{ font-weight:700; font-size:1rem; color:var(--charcoal); }
+  .contact-row a.cval:hover{ color:var(--terracotta); }
+  .info-strip{ display:flex; gap:22px; flex-wrap:wrap; margin-top:24px; }
+  .info-chip{ font-family:'Space Mono', monospace; font-size:0.78rem; color:var(--charcoal-soft); display:flex; align-items:center; gap:6px; }
+
+  /* ---------- BOOKING FORM ---------- */
+  .booking-section{ background:var(--green); color:var(--cream-light); }
+  .booking-inner{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:50px; align-items:start; }
+  .booking-copy p{ color:rgba(246,235,214,0.85); line-height:1.7; font-size:1.02rem; margin-bottom:20px; }
+  .booking-copy .label{ color:var(--gold); }
+  .booking-copy h2{ font-size:clamp(1.9rem, 3.4vw, 2.5rem); margin-bottom:16px; }
+  .booking-perks{ list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .booking-perks li{ font-size:0.92rem; color:rgba(246,235,214,0.85); display:flex; align-items:center; gap:8px; }
+  .booking-perks li::before{ content:"✓"; color:var(--gold); font-weight:800; }
+  .booking-form{
+    background:var(--cream-light); border-radius:20px; padding:34px; color:var(--charcoal); box-shadow:var(--shadow);
+  }
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+  .form-field{ display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
+  .form-field label{ font-family:'Space Mono', monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--charcoal-soft); }
+  .form-field input, .form-field select, .form-field textarea{
+    border:1.5px solid var(--line); border-radius:10px; padding:12px 14px; font-family:'DM Sans', sans-serif;
+    font-size:0.95rem; background:var(--cream); color:var(--charcoal); resize:vertical;
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus{ border-color:var(--terracotta); outline:none; }
+  .form-note{ font-size:0.78rem; color:var(--charcoal-soft); margin-top:10px; text-align:center; font-family:'Space Mono', monospace; }
+
+  /* ---------- FAQ ---------- */
+  .faq-section{ background:var(--cream); }
+  .faq-list{ max-width:820px; margin:0 auto; display:flex; flex-direction:column; gap:14px; }
+  .faq-item{ background:var(--cream-light); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .faq-item summary{
+    list-style:none; cursor:pointer; padding:20px 24px; font-weight:700; font-size:1rem;
+    display:flex; justify-content:space-between; align-items:center; gap:16px; color:var(--charcoal);
+  }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{ content:"+"; font-size:1.4rem; color:var(--terracotta); flex-shrink:0; transition:transform .2s ease; }
+  .faq-item[open] summary::after{ transform:rotate(45deg); }
+  .faq-item .faq-body{ padding:0 24px 22px; color:var(--charcoal-soft); line-height:1.65; font-size:0.95rem; }
+
+  /* ---------- CTA BAND ---------- */
+  .cta-band{ background:var(--terracotta); color:var(--cream-light); padding:70px 0; text-align:center; }
+  .cta-band h2{ font-size:clamp(1.9rem, 4vw, 2.6rem); margin-bottom:16px; }
+  .cta-band p{ color:rgba(255,251,242,0.9); font-size:1.03rem; margin-bottom:30px; }
+  .cta-actions{ display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background:var(--charcoal); color:rgba(246,235,214,0.65); padding:50px 0 30px; }
+  .footer-cols{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:36px; padding-bottom:32px; border-bottom:1px solid rgba(246,235,214,0.12); margin-bottom:22px; }
+  .footer-logo{ font-family:'Bricolage Grotesque', sans-serif; font-weight:800; font-size:1.2rem; color:var(--cream-light); margin-bottom:12px; display:block; }
+  .footer-cols p{ font-size:0.85rem; line-height:1.6; max-width:32ch; }
+  .footer-h{ font-family:'Space Mono', monospace; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); margin-bottom:14px; }
+  .footer-cols ul{ list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .footer-cols ul a{ font-size:0.88rem; }
+  .footer-cols ul a:hover{ color:var(--gold); }
+  .footer-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.8rem; font-family:'Space Mono', monospace; }
+
+  .wa-float{
+    position:fixed; right:20px; bottom:20px; z-index:300; width:58px; height:58px; border-radius:50%;
+    background:var(--green); display:flex; align-items:center; justify-content:center; box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    color:var(--cream-light); font-size:1.5rem; animation: floatbob 3s ease-in-out infinite;
+  }
+  @keyframes floatbob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-6px);} }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1080px){
+    nav.main-nav ul{ gap:14px; }
+    nav a.navlink{ font-size:0.84rem; }
+  }
+  @media (max-width: 940px){
+    nav.main-nav{ display:none; }
+    .burger{ display:flex; }
+    .hero-inner{ grid-template-columns:1fr; }
+    .signboard{ transform:rotate(0.6deg); max-width:460px; margin:0 auto; }
+    .about-grid{ grid-template-columns:1fr; gap:32px; }
+    .catering-inner{ grid-template-columns:1fr; }
+    .location-grid{ grid-template-columns:1fr; }
+    .offer-grid{ grid-template-columns:1fr; }
+    .room-grid{ grid-template-columns:1fr; }
+    .amenity-grid{ grid-template-columns:repeat(2, 1fr); }
+    .events-grid{ grid-template-columns:1fr; }
+    .gallery-grid{ grid-template-columns:repeat(2, 1fr); }
+    .gallery-item.g1, .gallery-item.g4{ grid-column:span 2; grid-row:span 1; height:220px; }
+    .booking-inner{ grid-template-columns:1fr; }
+    .form-row{ grid-template-columns:1fr; }
+    .footer-cols{ grid-template-columns:1fr 1fr; }
+    .stat-row{ grid-template-columns:repeat(3,1fr); }
+  }
+  @media (max-width: 560px){
+    .hero{ padding:52px 0 70px; }
+    .wrap{ padding:0 18px; }
+    .section{ padding:70px 0; }
+    .stat-row{ grid-template-columns:1fr; gap:12px; }
+    .menu-pill-grid{ grid-template-columns:1fr; }
+    .amenity-grid{ grid-template-columns:1fr 1fr; }
+    .hero-actions .btn, .cta-actions .btn{ width:100%; justify-content:center; }
+    .hero-actions, .cta-actions{ flex-direction:column; }
+    .nav-cta .btn-outline{ display:none; }
+    .footer-cols{ grid-template-columns:1fr; }
+    .events-mini-row{ grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" style="position:absolute; left:-9999px; top:0; background:var(--gold); color:var(--charcoal); padding:12px 20px; z-index:999;" onfocus="this.style.left='16px'; this.style.top='16px';" onblur="this.style.left='-9999px';">Skip to content</a>
+
+<header>
+  <div class="nav-row">
+    <a href="#main" class="logo"><span class="mark">D</span>DIEWA HOTEL</a>
+    <nav class="main-nav">
+      <ul>
+        <li><a class="navlink" href="#about">About</a></li>
+        <li><a class="navlink" href="#rooms">Rooms</a></li>
+        <li><a class="navlink" href="#amenities">Amenities</a></li>
+        <li><a class="navlink" href="#menu">Menu</a></li>
+        <li><a class="navlink" href="#events">Events</a></li>
+        <li><a class="navlink" href="#gallery">Gallery</a></li>
+        <li><a class="navlink" href="#reviews">Reviews</a></li>
+        <li><a class="navlink" href="#faq">FAQ</a></li>
+        <li><a class="navlink" href="#location">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="#booking" class="btn btn-outline btn-sm">Book now</a>
+      <a href="https://wa.me/2347016081978" target="_blank" rel="noopener" class="btn btn-primary btn-sm">WhatsApp</a>
+      <button class="burger" id="burgerBtn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#amenities">Amenities</a>
+    <a href="#menu">Menu</a>
+    <a href="#events">Events &amp; Catering</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faq">FAQ</a>
+    <a href="#location">Contact</a>
+    <a href="#booking" style="color:var(--terracotta); font-weight:800;">Book Now →</a>
+    <a href="https://wa.me/2347016081978" target="_blank" rel="noopener" style="color:var(--green); font-weight:800;">Order on WhatsApp →</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grain"></div>
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Aku · Igbo-Etiti LGA · Enugu State</span>
+        <h1>Rest well, eat well — <em>right</em> here in Aku.</h1>
+        <p class="lead">Diewa Hotel is Aku's home for comfortable rooms, live chickens, home-style local delicacies, full event catering, and chilled drinks — all on one compound.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary">Book a room</a>
+          <a href="https://wa.me/2347016081978" target="_blank" rel="noopener" class="btn btn-gold">Chat on WhatsApp</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust-item"><span class="ico">🛏️</span>Comfortable rooms</div>
+          <div class="trust-item"><span class="ico">🔌</span>24/7 power backup</div>
+          <div class="trust-item"><span class="ico">🛡️</span>Secure &amp; gated</div>
+        </div>
+        <div class="hero-address">
+          <span aria-hidden="true">📍</span>
+          <span>Plot 1, Idike Close, Umudimnwoji, Amabokwu, Aku, Igbo-Etiti LGA, Enugu State</span>
+        </div>
+      </div>
+
+      <div class="signboard" role="note" aria-label="Sample of today's offerings">
+        <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span class="signboard-tag">On the board today</span>
+        <h3>What's ready</h3>
+        <ul class="signboard-list">
+          <li><span class="item-name">Rooms</span><span class="item-tag">Available now</span></li>
+          <li><span class="item-name">Live Chickens</span><span class="item-tag">Buy or prepared</span></li>
+          <li><span class="item-name">Jollof &amp; Fried Rice</span><span class="item-tag">Made fresh</span></li>
+          <li><span class="item-name">Ice Blocks &amp; Water</span><span class="item-tag">Chilled</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="zigzag" aria-hidden="true"></div>
+
+  <!-- ABOUT -->
+  <section class="about-strip" id="about">
+    <div class="wrap about-grid">
+      <div>
+        <span class="label">About the hotel</span>
+        <h2>A trusted stop in the heart of Aku.</h2>
+      </div>
+      <div>
+        <p>Diewa Hotel sits at Plot 1, Idike Close, Umudimnwoji, Amabokwu, Aku — right within Igbo-Etiti Local Government Area, Enugu State. We serve the community, travellers, and event guests with comfortable rooms, dependable food, live chickens, and cold refreshments, prepared and kept the way home should feel.</p>
+        <p>Whether you're lodging for the night, stopping by for a quick plate, buying a chicken to take home, hosting an event, or just need water and ice on a hot day — we've got you covered, and more besides.</p>
+        <div class="stat-row">
+          <div class="stat-card"><span class="num">3</span><span class="cap">Room types to choose from</span></div>
+          <div class="stat-card"><span class="num">1</span><span class="cap">Compound for stay, food &amp; events</span></div>
+          <div class="stat-card"><span class="num">24/7</span><span class="cap">Security &amp; power backup</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOMS -->
+  <section class="section rooms-section" id="rooms">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Accommodation</span>
+        <h2>Rooms built for a good night's rest.</h2>
+        <p>Three room types, each fitted with the essentials — clean, secure, and ready whenever you arrive. Ask on WhatsApp for current availability and rates.</p>
+      </div>
+      <div class="room-grid">
+        <div class="room-card">
+          <div class="room-photo p1"><span aria-hidden="true">🛏️</span><span class="ph-tag">Photo coming soon</span></div>
+          <div class="room-body">
+            <h3>Classic Room</h3>
+            <div class="room-price">Contact for rate <span>/ per night</span></div>
+            <ul class="room-feats">
+              <li>Double or twin bed</li>
+              <li>Fan &amp; standing AC option</li>
+              <li>Private bathroom</li>
+              <li>Free WiFi access</li>
+            </ul>
+            <a href="https://wa.me/2347016081978?text=Hello%20Diewa%20Hotel%2C%20I%27d%20like%20to%20book%20a%20Classic%20Room" target="_blank" rel="noopener" class="btn btn-outline btn-block">Enquire &amp; book</a>
+          </div>
+        </div>
+        <div class="room-card">
+          <div class="room-photo p2"><span aria-hidden="true">🛋️</span><span class="ph-tag">Photo coming soon</span></div>
+          <div class="room-body">
+            <h3>Deluxe Room</h3>
+            <div class="room-price">Contact for rate <span>/ per night</span></div>
+            <ul class="room-feats">
+              <li>Queen size bed</li>
+              <li>Air conditioning</li>
+              <li>Wardrobe &amp; work desk</li>
+              <li>Flat-screen TV</li>
+            </ul>
+            <a href="https://wa.me/2347016081978?text=Hello%20Diewa%20Hotel%2C%20I%27d%20like%20to%20book%20a%20Deluxe%20Room" target="_blank" rel="noopener" class="btn btn-primary btn-block">Enquire &amp; book</a>
+          </div>
+        </div>
+        <div class="room-card">
+          <div class="room-photo p3"><span aria-hidden="true">👑</span><span class="ph-tag">Photo coming soon</span></div>
+          <div class="room-body">
+            <h3>Executive Suite</h3>
+            <div class="room-price">Contact for rate <span>/ per night</span></div>
+            <ul class="room-feats">
+              <li>Spacious king bed &amp; sitting area</li>
+              <li>Air conditioning &amp; hot water</li>
+              <li>Dedicated parking spot</li>
+              <li>Room service on request</li>
+            </ul>
+            <a href="https://wa.me/2347016081978?text=Hello%20Diewa%20Hotel%2C%20I%27d%20like%20to%20book%20an%20Executive%20Suite" target="_blank" rel="noopener" class="btn btn-outline btn-block">Enquire &amp; book</a>
+          </div>
+        </div>
+      </div>
+      <p class="room-note">Rates depend on season and length of stay — message us on WhatsApp for today's price and availability.</p>
+    </div>
+  </section>
+
+  <div class="zigzag" aria-hidden="true"></div>
+
+  <!-- AMENITIES -->
+  <section class="section amenities-section section-on-dark" id="amenities">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Facilities</span>
+        <h2>Everything you need, on one compound.</h2>
+        <p>Built for comfort and convenience — for guests staying over and visitors stopping by.</p>
+      </div>
+      <div class="amenity-grid">
+        <div class="amenity-card"><div class="aico">📶</div><div class="atitle">Free WiFi</div></div>
+        <div class="amenity-card"><div class="aico">🔌</div><div class="atitle">Power Backup</div></div>
+        <div class="amenity-card"><div class="aico">🚗</div><div class="atitle">Secure Parking</div></div>
+        <div class="amenity-card"><div class="aico">🛡️</div><div class="atitle">24/7 Security</div></div>
+        <div class="amenity-card"><div class="aico">🍹</div><div class="atitle">Bar &amp; Lounge</div></div>
+        <div class="amenity-card"><div class="aico">🎪</div><div class="atitle">Event Hall</div></div>
+        <div class="amenity-card"><div class="aico">🧺</div><div class="atitle">Laundry Service</div></div>
+        <div class="amenity-card"><div class="aico">🍽️</div><div class="atitle">Room Service</div></div>
+        <div class="amenity-card"><div class="aico">❄️</div><div class="atitle">Air Conditioning</div></div>
+        <div class="amenity-card"><div class="aico">📷</div><div class="atitle">CCTV Surveillance</div></div>
+        <div class="amenity-card"><div class="aico">🚿</div><div class="atitle">Hot Water</div></div>
+        <div class="amenity-card"><div class="aico">🐓</div><div class="atitle">Fresh Chicken On-site</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="zigzag flip" aria-hidden="true"></div>
+
+  <!-- MENU / OFFERINGS -->
+  <section class="section" id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">What we offer</span>
+        <h2>From the yard to your table.</h2>
+        <p>Four ways Diewa Hotel keeps guests and the community fed, hydrated, and ready for any occasion — and there's more where this came from.</p>
+      </div>
+      <div class="offer-grid">
+        <div class="offer-card">
+          <div class="offer-icon">🐓</div>
+          <h3>Live Chickens</h3>
+          <p>Healthy live chickens available for direct purchase, or hand it to us for custom preparation — cleaned, cut, and cooked to your liking.</p>
+          <div class="tag-row"><span class="tag">Buy live</span><span class="tag">Custom prep</span></div>
+        </div>
+        <div class="offer-card">
+          <div class="offer-icon">🍚</div>
+          <h3>Retail Dining &amp; Local Delicacies</h3>
+          <p>Standard Nigerian staple meals served fresh daily — a full range of rice choices alongside regional soups made the traditional way.</p>
+          <div class="tag-row"><span class="tag">Rice varieties</span><span class="tag">Regional soups</span></div>
+        </div>
+        <div class="offer-card">
+          <div class="offer-icon">🎉</div>
+          <h3>Outdoor Catering Menus</h3>
+          <p>Custom packages for weddings, burials, and hosted events — Jollof rice, fried rice, swallows like pounded yam, and soups like Egusi, done at scale.</p>
+          <div class="tag-row"><span class="tag">Jollof &amp; Fried Rice</span><span class="tag">Swallows</span><span class="tag">Egusi &amp; more</span></div>
+        </div>
+        <div class="offer-card">
+          <div class="offer-icon">🧊</div>
+          <h3>Chilled Items &amp; Refreshments</h3>
+          <p>On-site supply of packaged sachet water, bottled water, ice blocks, and commercial chiller access — for events or everyday needs.</p>
+          <div class="tag-row"><span class="tag">Sachet &amp; bottled water</span><span class="tag">Ice blocks</span><span class="tag">Chillers</span></div>
+        </div>
+      </div>
+      <p class="more-note">...and many more. Reach out and ask — chances are, we can sort you out.</p>
+    </div>
+  </section>
+
+  <!-- CATERING BANNER -->
+  <section class="catering-banner">
+    <div class="wrap catering-inner">
+      <div>
+        <h2>Hosting an event? Let's cater it.</h2>
+        <p>From small family gatherings to full-scale weddings and burials, Diewa Hotel builds a custom outdoor catering package around your guest count, budget, and menu preferences.</p>
+        <a href="https://wa.me/2347016081978" target="_blank" rel="noopener" class="btn" style="background:var(--charcoal); color:var(--cream-light);">Plan your event on WhatsApp</a>
+      </div>
+      <div class="menu-pill-grid">
+        <div class="menu-pill"><small>Rice</small>Jollof Rice</div>
+        <div class="menu-pill"><small>Rice</small>Fried Rice</div>
+        <div class="menu-pill"><small>Swallow</small>Pounded Yam</div>
+        <div class="menu-pill"><small>Soup</small>Egusi Soup</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS / HALL -->
+  <section class="section events-section" id="events">
+    <div class="wrap events-grid">
+      <div class="events-copy">
+        <span class="label">Events &amp; conferences</span>
+        <h2>A hall ready for your next gathering.</h2>
+        <p>Beyond catering, our event space at Diewa Hotel hosts everything from naming ceremonies and birthdays to meetings and small conferences — with food, drinks, and rooms for out-of-town guests all on the same compound.</p>
+        <ul class="events-list">
+          <li>Flexible seating for small to mid-size gatherings</li>
+          <li>In-house catering &amp; drinks included on request</li>
+          <li>On-site parking for guests</li>
+          <li>Rooms available for guests travelling in</li>
+        </ul>
+        <a href="https://wa.me/2347016081978?text=Hello%20Diewa%20Hotel%2C%20I%27d%20like%20to%20enquire%20about%20booking%20the%20event%20hall" target="_blank" rel="noopener" class="btn btn-primary">Enquire about the hall</a>
+      </div>
+      <div class="events-card">
+        <span class="num">1</span>
+        <div class="cap">Event hall on the compound</div>
+        <div class="events-mini-row">
+          <div class="events-mini"><span class="mnum">Full</span><span class="mcap">Catering included</span></div>
+          <div class="events-mini"><span class="mnum">On-site</span><span class="mcap">Guest parking</span></div>
+          <div class="events-mini"><span class="mnum">3</span><span class="mcap">Room types nearby</span></div>
+          <div class="events-mini"><span class="mnum">24/7</span><span class="mcap">Security</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section gallery-section" id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Gallery</span>
+        <h2>A look around Diewa Hotel.</h2>
+        <p>Real photos of our rooms, kitchen, and event hall are coming soon — for now, here's a taste of what's on the compound.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item g1"><span aria-hidden="true">🎪</span><span class="gcap">Event Hall</span></div>
+        <div class="gallery-item g2"><span aria-hidden="true">🐓</span><span class="gcap">Live Chickens</span></div>
+        <div class="gallery-item g3"><span aria-hidden="true">🍲</span><span class="gcap">Local Delicacies</span></div>
+        <div class="gallery-item g4"><span aria-hidden="true">🛏️</span><span class="gcap">Guest Rooms</span></div>
+        <div class="gallery-item g5"><span aria-hidden="true">🧊</span><span class="gcap">Chilled Drinks</span></div>
+        <div class="gallery-item g6"><span aria-hidden="true">🍹</span><span class="gcap">Bar &amp; Lounge</span></div>
+      </div>
+      <p class="gallery-note">Have great shots of the compound? Send them our way and we'll get this gallery updated with the real thing.</p>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials-section" id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Guest reviews</span>
+        <h2>What people are saying.</h2>
+        <p>We're just getting started collecting reviews — be one of the first to share yours.</p>
+      </div>
+      <div class="review-empty">
+        <div class="review-empty-icon" aria-hidden="true">⭐</div>
+        <h3>No reviews yet</h3>
+        <p>Once guests start leaving feedback on Google, the best reviews will be featured right here.</p>
+        <a href="https://g.page/r/REPLACE-WITH-GOOGLE-REVIEW-LINK/review" target="_blank" rel="noopener" class="btn btn-gold">Leave us a review</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION / CONTACT -->
+  <section class="location-section" id="location">
+    <div class="wrap location-grid">
+      <div class="map-card">
+        <div class="grid-lines" aria-hidden="true"></div>
+        <div>
+          <div class="pin" aria-hidden="true"></div>
+          <div class="addr-title">Find us in Aku</div>
+          <div class="addr-text">Plot 1, Idike Close<br>Umudimnwoji, Amabokwu<br>Aku, Igbo-Etiti LGA<br>Enugu State, Nigeria</div>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Idike+Close+Umudimnwoji+Amabokwu+Aku+Igbo-Etiti+Enugu+State+Nigeria" target="_blank" rel="noopener" class="btn btn-gold" style="align-self:flex-start; position:relative; z-index:2;">Get directions →</a>
+      </div>
+
+      <div class="location-copy">
+        <span class="label">Get in touch</span>
+        <h2>Book, order, or ask a question.</h2>
+        <p>Reach us directly on WhatsApp for the fastest response — room bookings, orders, catering quotes, or general questions.</p>
+        <div class="contact-list">
+          <div class="contact-row">
+            <div class="contact-icon" aria-hidden="true">💬</div>
+            <div><span class="clabel">WhatsApp</span><a class="cval" href="https://wa.me/2347016081978" target="_blank" rel="noopener">0701 608 1978</a></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon" aria-hidden="true">✉️</div>
+            <div><span class="clabel">Email</span><a class="cval" href="mailto:shadrachchinecheremd@gmail.com">shadrachchinecheremd@gmail.com</a></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon" aria-hidden="true">📍</div>
+            <div><span class="clabel">Address</span><span class="cval">Plot 1, Idike Close, Umudimnwoji, Amabokwu, Aku</span></div>
+          </div>
+        </div>
+        <a href="https://wa.me/2347016081978" target="_blank" rel="noopener" class="btn btn-primary">Message us now</a>
+        <div class="info-strip">
+          <div class="info-chip">🕐 Front desk: 7:00 AM – 10:00 PM daily</div>
+          <div class="info-chip">💳 Cash &amp; bank transfer accepted</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING FORM -->
+  <section class="section booking-section" id="booking">
+    <div class="wrap booking-inner">
+      <div class="booking-copy">
+        <span class="label">Reserve</span>
+        <h2>Tell us what you need — we'll confirm on WhatsApp.</h2>
+        <p>Fill in a few details and this form opens a pre-filled WhatsApp message straight to our front desk. No account, no wahala.</p>
+        <ul class="booking-perks">
+          <li>Instant reply during front desk hours</li>
+          <li>No payment needed to enquire</li>
+          <li>Works for rooms, catering, chickens, or the hall</li>
+        </ul>
+      </div>
+
+      <form class="booking-form" id="bookingForm">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="bname">Full name</label>
+            <input type="text" id="bname" name="bname" placeholder="Your name" required>
+          </div>
+          <div class="form-field">
+            <label for="bphone">Phone number</label>
+            <input type="tel" id="bphone" name="bphone" placeholder="080..." required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="btype">What do you need</label>
+            <select id="btype" name="btype">
+              <option>Room booking</option>
+              <option>Outdoor catering / event</option>
+              <option>Event hall booking</option>
+              <option>Live chicken order</option>
+              <option>Dining / delicacies order</option>
+              <option>Chilled drinks &amp; ice</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="bdate">Preferred date</label>
+            <input type="date" id="bdate" name="bdate">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="bguests">Number of guests (if applicable)</label>
+          <input type="number" id="bguests" name="bguests" min="1" placeholder="e.g. 2">
+        </div>
+        <div class="form-field">
+          <label for="bmessage">Message</label>
+          <textarea id="bmessage" name="bmessage" rows="3" placeholder="Any extra details we should know"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send to WhatsApp</button>
+        <p class="form-note">This opens WhatsApp with your details filled in — nothing is sent until you hit send there.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq-section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Good to know</span>
+        <h2>Frequently asked questions.</h2>
+        <p>Can't find your answer here? Send us a message on WhatsApp.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What time is check-in and check-out?</summary>
+          <div class="faq-body">Check-in is from 12:00 PM and check-out is by 12:00 PM the following day. Early check-in or late check-out can be arranged on request, subject to availability.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I pay?</summary>
+          <div class="faq-body">We accept cash and bank transfer at the front desk. For catering and event bookings, a deposit may be requested to confirm your date — ask us on WhatsApp for details.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Do you deliver food or chicken orders?</summary>
+          <div class="faq-body">Yes, local delivery within Aku can be arranged for food and chicken orders — message us on WhatsApp with your location to confirm.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How far in advance should I book catering or the event hall?</summary>
+          <div class="faq-body">For outdoor catering and the event hall, we recommend booking at least one to two weeks ahead, especially during weekends and festive periods, to guarantee your date.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Is parking available?</summary>
+          <div class="faq-body">Yes, secure on-site parking is available for guests staying at the hotel and for those attending events at the hall.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I buy a live chicken and have it prepared immediately?</summary>
+          <div class="faq-body">Yes — pick your chicken and we can clean, cut, and cook it fresh while you wait, or package it live for you to take home.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Ready when you are.</h2>
+      <p>A room for the night, a plate for now, or a party to plan — Diewa Hotel is ready.</p>
+      <div class="cta-actions">
+        <a href="#booking" class="btn" style="background:var(--cream-light); color:var(--charcoal);">Book now</a>
+        <a href="https://wa.me/2347016081978" target="_blank" rel="noopener" class="btn btn-gold">WhatsApp: 0701 608 1978</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-cols">
+      <div>
+        <span class="footer-logo">DIEWA HOTEL</span>
+        <p>Rooms, local delicacies, live chickens, event catering, and chilled refreshments — all in Aku, Igbo-Etiti LGA, Enugu State.</p>
+      </div>
+      <div>
+        <div class="footer-h">Explore</div>
+        <ul>
+          <li><a href="#rooms">Rooms</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#events">Events</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-h">More</div>
+        <ul>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#location">Location</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-h">Contact</div>
+        <ul>
+          <li><a href="https://wa.me/2347016081978" target="_blank" rel="noopener">0701 608 1978</a></li>
+          <li><a href="mailto:shadrachchinecheremd@gmail.com">shadrachchinecheremd@gmail.com</a></li>
+          <li><a href="#booking">Book a room</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom" style="padding:0;">
+      <span>© 2026 Diewa Hotel, Aku · Igbo-Etiti LGA, Enugu State</span>
+      <span>Built by LORD SHAD DE GREAT</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/2347016081978" target="_blank" rel="noopener" class="wa-float" aria-label="Chat with Diewa Hotel on WhatsApp">💬</a>
+
+<script>
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burgerBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    burgerBtn.classList.toggle('open', isOpen);
+    burgerBtn.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      burgerBtn.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  const bookingForm = document.getElementById('bookingForm');
+  bookingForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('bname').value.trim();
+    const phone = document.getElementById('bphone').value.trim();
+    const type = document.getElementById('btype').value;
+    const date = document.getElementById('bdate').value;
+    const guests = document.getElementById('bguests').value;
+    const message = document.getElementById('bmessage').value.trim();
+
+    let text = `Hello Diewa Hotel, I'd like to make an enquiry.\n\n`;
+    text += `Name: ${name}\n`;
+    text += `Phone: ${phone}\n`;
+    text += `Request: ${type}\n`;
+    if (date) text += `Preferred date: ${date}\n`;
+    if (guests) text += `Guests: ${guests}\n`;
+    if (message) text += `Message: ${message}\n`;
+
+    const url = `https://wa.me/2347016081978?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener');
+  });
+</script>
+
+</body>
+</html>
